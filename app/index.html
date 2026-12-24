@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Story Studio Pro — Assembly Line</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162238;
+      --surface-3: #1e2d49;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-glow: rgba(245, 158, 11, 0.25);
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --red: #ef4444;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% -10%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 0%, rgba(245, 158, 11, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 900; font-size: 16px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #090d16;
+      box-shadow: 0 0 18px var(--amber-glow);
+    }
+    .brand h1 { margin: 0; font-size: 15px; line-height: 1.15; letter-spacing: 0.2px; }
+    .brand small { color: var(--muted); font-size: 11px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .style-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .tabs {
+      display: flex; gap: 6px; overflow-x: auto;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.65);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: rgba(245, 158, 11, 0.45); }
+    .tab-btn.active {
+      color: #0b1120;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-color: #fbbf24;
+      box-shadow: 0 4px 16px var(--amber-glow);
+    }
+
+    main { max-width: 1220px; margin: 0 auto; padding: 16px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .studio-grid { display: grid; grid-template-columns: 380px 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 900px) {
+      .grid-2, .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(22, 34, 56, 0.85), rgba(15, 23, 42, 0.92));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .card p.sub { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    label { display: block; font-size: 12px; color: #cbd5e1; margin: 10px 0 4px; font-weight: 600; }
+    input, textarea, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0a1222;
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row > * { flex: 1; min-width: 110px; }
+    .row-tight { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: var(--text);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #0b1120; border-color: #f59e0b;
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #04111f; border-color: #38bdf8;
+    }
+    .btn-green { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+    .preview-box {
+      margin-top: 12px;
+      min-height: 220px;
+      border-radius: 12px;
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 10px;
+      background-color: #0a1020;
+    }
+    .preview-box.checker {
+      background-image:
+        linear-gradient(45deg, #1f2937 25%, transparent 25%),
+        linear-gradient(-45deg, #1f2937 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1f2937 75%),
+        linear-gradient(-45deg, transparent 75%, #1f2937 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #111827;
+    }
+    .preview-box img, .preview-box canvas {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .asset-tile {
+      background: #0a1222;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .asset-thumb {
+      aspect-ratio: 1 / 1;
+      display: grid; place-items: center;
+      background-color: #111827;
+      overflow: hidden;
+    }
+    .asset-thumb.bg-ratio { aspect-ratio: 9 / 14; }
+    .asset-thumb.checker {
+      background-image:
+        linear-gradient(45deg, #1f2937 25%, transparent 25%),
+        linear-gradient(-45deg, #1f2937 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1f2937 75%),
+        linear-gradient(-45deg, transparent 75%, #1f2937 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+    }
+    .asset-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .asset-thumb.contain img { object-fit: contain; padding: 6px; }
+    .asset-meta { padding: 8px; font-size: 11.5px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .asset-name { font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .asset-tag { color: var(--muted); font-size: 10.5px; }
+
+    .demand-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #0a1222;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700;
+    }
+    .badge-ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-miss { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    .stage-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      background: #04070e;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    #sceneCanvas {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      background: #050a14;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.12);
+    }
+    .scene-list-item {
+      padding: 10px; border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #0a1222;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .scene-list-item.active {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.08);
+      box-shadow: inset 3px 0 0 var(--amber);
+    }
+    .scene-list-item .s-head {
+      display: flex; justify-content: space-between; font-size: 11.5px; color: var(--amber); font-weight: 700; margin-bottom: 4px;
+    }
+    .scene-list-item .s-text { font-size: 12.5px; color: var(--text); line-height: 1.35; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      display: none; place-items: center; padding: 14px;
+      background: rgba(2, 6, 16, 0.78);
+      backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px; padding: 18px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .modal-head h2 { margin: 0; font-size: 17px; }
+    .divider { border-top: 1px solid var(--border); margin: 14px 0; }
+
+    #toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0f172a; border: 1px solid var(--amber); color: #f8fafc;
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: 0.2s ease; z-index: 100;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      max-width: 92vw; text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .hint { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+    .phase-box {
+      padding: 14px; border-radius: 12px;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.06);
+      font-size: 13px; line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot">S</div>
+      <div>
+        <h1>Story Studio Pro</h1>
+        <small>Assembly Line · BG → Cast → Scene Preview → Voice</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="style-pill" id="activeStyleBadge">🎨 Style: Suspense Vector</span>
+      <button class="btn btn-sm" id="btnTestConn">🔗 Check</button>
+      <button class="btn btn-primary btn-sm" id="btnOpenSettings">⚙️ Settings</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="script">1. स्क्रिप्ट & लिस्ट</button>
+    <button class="tab-btn" data-tab="backgrounds">2. बैकग्राउंड (9:16)</button>
+    <button class="tab-btn" data-tab="characters">3. कैरेक्टर & प्रॉप्स</button>
+    <button class="tab-btn" data-tab="preview">4. सीन प्रीव्यू (बिना आवाज़)</button>
+    <button class="tab-btn" data-tab="export">5. वॉइसओवर & HD (Phase 2)</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: Script & Demand Lists -->
+    <section class="panel active" id="tab-script">
+      <div class="grid-2">
+        <div class="card">
+          <h2>📜 कहानी और स्क्रिप्ट बनाएँ</h2>
+          <p class="sub">टॉपिक डालें (महाभारत बर्बरीक, जंगल में बिल्ली-शेर, रोड हादसा, मेला, सन्यासी बाबा)। Gemini अलग-अलग <b>बैकग्राउंड लिस्ट</b>, <b>कैरेक्टर/प्रॉप्स लिस्ट</b> और <b>सीन कार्ड्स</b> बनाएगा।</p>
+          <label>कहानी का टॉपिक</label>
+          <input id="storyTopic" placeholder="उदाहरण: महाभारत में बर्बरीक की कहानी (या हिमालय रेस्क्यू सस्पेंस)" />
+          <div class="row">
+            <div>
+              <label>टॉपिक मूड / पैक</label>
+              <select id="storyMood">
+                <option value="mythic">महाभारत / रामायण / पौराणिक</option>
+                <option value="suspense">रोड हादसा / रेस्क्यू / सस्पेंस</option>
+                <option value="jungle">जंगल / जानवर (कैट, शेर, कुत्ता)</option>
+                <option value="folk">गाँव का मेला / सन्यासी बाबा / लोक-कथा</option>
+              </select>
+            </div>
+            <div>
+              <label>लगभग कितने सीन?</label>
+              <select id="storyScenesCount">
+                <option value="4">4 सीन (~25 सेकंड)</option>
+                <option value="6" selected>6 सीन (~35 सेकंड)</option>
+                <option value="10">10 सीन (~1 मिनट)</option>
+              </select>
+            </div>
+          </div>
+          <label>पार्ट / ख़ास निर्देश (ऑप्शनल)</label>
+          <textarea id="storyNotes" placeholder="जैसे: 1 मिनट के पार्ट-1 की स्क्रिप्ट बनाओ, अंत में सस्पेंस हुक रखो..."></textarea>
+          <div class="row-tight" style="margin-top:12px">
+            <button class="btn btn-primary" id="btnGenScript">✨ स्क्रिप्ट + 2 लिस्ट बनाओ</button>
+            <button class="btn btn-cyan" id="btnLoadDemoRescue">🎬 Demo: Himalaya Rescue</button>
+            <button class="btn btn-green" id="btnLoadDemoBarbarik">🏹 Demo: Barbarik 2D</button>
+          </div>
+          <div id="researchBox" class="hint" style="margin-top:12px; padding:10px; border-radius:10px; background:#0a1222; border:1px solid var(--border); display:none;"></div>
+        </div>
+
+        <div class="card">
+          <h2>📋 2 अलग डिमांड लिस्ट (GitHub गैलरी चेक के साथ)</h2>
+          <p class="sub">जो चीज़ें पहले से आपकी GitHub लाइब्रेरी में सेव हैं उन पर हरा निशान दिखेगा — बाकी पर क्लिक करके सीधे बनाने वाले टैब पर जाएँ।</p>
+          <div class="row-tight" style="margin-bottom:8px">
+            <button class="btn btn-sm" id="btnSyncCatalog">🔄 GitHub गैलरी रिफ्रेश</button>
+            <button class="btn btn-sm btn-primary" id="btnSaveProject">💾 प्रोजेक्ट GitHub में सेव</button>
+          </div>
+          <h3 style="font-size:13px; color:#7dd3fc; margin:10px 0 6px;">🌄 बैकग्राउंड (खाली जगहें)</h3>
+          <div id="demandBgList"><div class="hint">पहले स्क्रिप्ट बनाएँ या कोई Demo लोड करें।</div></div>
+          <h3 style="font-size:13px; color:#fcd34d; margin:14px 0 6px;">🧍 कैरेक्टर और प्रॉप्स (कटआउट)</h3>
+          <div id="demandCharList"><div class="hint">पहले स्क्रिप्ट बनाएँ या कोई Demo लोड करें।</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Background Generation (Separate) -->
+    <section class="panel" id="tab-backgrounds">
+      <div class="grid-2">
+        <div class="card">
+          <h2>🌄 अलग बैकग्राउंड जेनरेशन (सिर्फ़ खाली जगह)</h2>
+          <p class="sub">यहाँ कोई इंसान या जानवर नहीं बनेगा। सामान्य रील के लिए <b>9:16 खड़ी रेक्टेंगुलर</b>, और चलने/दौड़ने वाले सीन के लिए <b>16:9 चौड़ी</b> जगह बनवाएँ।</p>
+          <label>बैकग्राउंड का नाम</label>
+          <input id="bgName" placeholder="जैसे: घना सुनहरा जंगल / बर्फ़ीला पहाड़ कैंप" />
+          <div class="row">
+            <div>
+              <label>साइज़ / अनुपात (Ratio)</label>
+              <select id="bgRatio">
+                <option value="9:16">9:16 खड़ी मोबाइल रील (सामान्य सीन)</option>
+                <option value="16:9">16:9 चौड़ी (साइड में सरकने वाला सफ़र सीन)</option>
+              </select>
+            </div>
+            <div>
+              <label>टैग (कॉमा से अलग)</label>
+              <input id="bgTags" placeholder="mahabharat, jungle" />
+            </div>
+          </div>
+          <label>दृश्य का वर्णन (Prompt — हिंदी या English)</label>
+          <textarea id="bgPrompt" placeholder="उदाहरण: ancient dense sunlit Indian forest path with tall banyan trees, warm golden light shafts, painterly depth, peaceful mist"></textarea>
+          <div class="row-tight" style="margin-top:12px">
+            <button class="btn btn-primary" id="btnGenBg">✨ AI से बैकग्राउंड बनाओ</button>
+            <label class="btn btn-sm" style="margin:0; cursor:pointer;">
+              📁 फ़ोन से अपलोड
+              <input type="file" id="bgFileInput" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="preview-box" id="bgPreviewBox">
+            <span class="hint">यहाँ बना हुआ साफ़ 9:16 या 16:9 बैकग्राउंड दिखेगा (बिना खिंचे/पिचके)।</span>
+          </div>
+          <div class="row-tight" style="margin-top:10px">
+            <button class="btn btn-green" id="btnSaveBg" disabled>💾 GitHub बैकग्राउंड गैलरी में सेव</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🗂️ बैकग्राउंड गैलरी (GitHub में सेव)</h2>
+          <p class="sub">एक बार यहाँ सेव हो गया तो अगली 50 कहानियों में तुरंत दोबारा इस्तेमाल होगा।</p>
+          <div id="bgGallery" class="gallery-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Character & Props Generation (Separate + Auto Cutout) -->
+    <section class="panel" id="tab-characters">
+      <div class="grid-2">
+        <div class="card">
+          <h2>🧍 कैरेक्टर और प्रॉप्स (ऑटो कटआउट)</h2>
+          <p class="sub">बिल्ली, शेर, ज्योमेट्रिकल आदमी, सन्यासी बाबा, श्री कृष्ण, बर्बरीक, नीला घोड़ा, तीर-कमान — AI साफ़ एक रंग के बैकग्राउंड पर बनाकर देगा और ऐप उसे <b>बिना चौकोर डिब्बे</b> वाला PNG कटआउट बना देगा।</p>
+          <div class="row">
+            <div>
+              <label>नाम</label>
+              <input id="charName" placeholder="उदाहरण: बर्बरीक / काली बिल्ली" />
+            </div>
+            <div>
+              <label>श्रेणी</label>
+              <select id="charType">
+                <option value="character">किरदार / जानवर (Character)</option>
+                <option value="prop">सामान / पेड़ / तीर (Prop)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>आकार</label>
+              <select id="charRatio">
+                <option value="1:1">1:1 चौकोर (जानवर / प्रॉप्स)</option>
+                <option value="3:4">3:4 हल्का खड़ा (इंसान पूरा शरीर)</option>
+              </select>
+            </div>
+            <div>
+              <label>कटआउट BG रंग मोड</label>
+              <select id="charBgKey">
+                <option value="white">सफ़ेद बैकग्राउंड (ज़्यादातर के लिए बेस्ट)</option>
+                <option value="green">हरा बैकग्राउंड (अगर सफ़ेद कपड़े हों)</option>
+              </select>
+            </div>
+          </div>
+          <label>टैग (कॉमा से अलग)</label>
+          <input id="charTags" placeholder="mahabharat, hero" />
+          <label>कैरेक्टर पहचान और पोज़ (Prompt)</label>
+          <textarea id="charPrompt" placeholder="उदाहरण: warrior Barbarik full body standing calmly holding three glowing golden arrows and bow, ornate royal armor, crisp clean outline"></textarea>
+          <div class="row-tight" style="margin-top:12px">
+            <button class="btn btn-primary" id="btnGenChar">✨ AI से कैरेक्टर बनाओ</button>
+            <label class="btn btn-sm" style="margin:0; cursor:pointer;">
+              📁 फ़ोन से अपलोड
+              <input type="file" id="charFileInput" accept="image/*" hidden />
+            </label>
+          </div>
+
+          <div class="preview-box checker" id="charPreviewBox">
+            <span class="hint">चेकरबोर्ड दिख रहा है = वह हिस्सा पूरी तरह पारदर्शी (गायब) होगा।</span>
+          </div>
+
+          <div class="row" style="margin-top:10px">
+            <div>
+              <label>कटआउट साफ़ करने की लिमिट (Tolerance: <span id="tolVal">34</span>)</label>
+              <input type="range" id="charTolerance" min="8" max="90" value="34" />
+            </div>
+            <div style="flex:0 0 auto;">
+              <label style="visibility:hidden">toggle</label>
+              <label style="display:flex; gap:6px; align-items:center; margin:0; cursor:pointer;">
+                <input type="checkbox" id="charCutoutOn" checked style="width:auto;" /> कटआउट चालू
+              </label>
+            </div>
+          </div>
+          <div class="row-tight" style="margin-top:10px">
+            <button class="btn btn-green" id="btnSaveChar" disabled>💾 GitHub कैरेक्टर गैलरी में सेव</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🎭 कैरेक्टर और प्रॉप्स गैलरी (GitHub में सेव)</h2>
+          <p class="sub">एक जैसी शक्ल के लिए नाम और टैग साफ़ रखें।</p>
+          <div id="charGallery" class="gallery-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Scene Studio & Preview (BEFORE Voiceover!) -->
+    <section class="panel" id="tab-preview">
+      <div class="studio-grid">
+        <div class="stage-wrap">
+          <canvas id="sceneCanvas" width="720" height="1280"></canvas>
+          <div class="row-tight" style="justify-content:center; width:100%;">
+            <button class="btn btn-primary btn-sm" id="btnPlayAll">▶ पूरी कहानी चलाओ</button>
+            <button class="btn btn-sm" id="btnPlayScene">↻ यही सीन</button>
+            <button class="btn btn-sm" id="btnPause">⏸ रोको</button>
+            <button class="btn btn-sm" id="btnSnapshot">📸 PNG लो</button>
+          </div>
+          <div class="row-tight" style="justify-content:space-between; width:100%; padding:0 4px;">
+            <span class="hint" id="timeIndicator">सीन 1 / 1 · 0.0s</span>
+            <label style="display:flex; gap:6px; align-items:center; margin:0; font-size:11.5px; cursor:pointer;">
+              <input type="checkbox" id="chkSafeZone" style="width:auto;" /> रील सेफ़ ज़ोन गाइड
+            </label>
+          </div>
+        </div>
+
+        <div class="grid-2" style="grid-template-columns: 1fr;">
+          <div class="card">
+            <div class="row-tight" style="justify-content:space-between; margin-bottom:8px;">
+              <h2 style="margin:0;">🎬 सीन लिस्ट (वॉयसओवर से पहले प्रीव्यू)</h2>
+              <button class="btn btn-sm btn-green" id="btnAddScene">+ नया सीन</button>
+            </div>
+            <div id="sceneList" style="max-height:220px; overflow-y:auto; padding-right:4px;"></div>
+          </div>
+
+          <div class="card">
+            <h2>🎛️ चुने हुए सीन के आसान कंट्रोल</h2>
+            <div class="row">
+              <div>
+                <label>सीन पैटर्न</label>
+                <select id="edPattern">
+                  <option value="wide">Wide (जगह दिखाना)</option>
+                  <option value="dialogue">दो किरदार बातचीत</option>
+                  <option value="travel">सफ़र / चलना (BG scroll)</option>
+                  <option value="closeup">Close-up फोकस</option>
+                  <option value="split_vertical">Split / ऊपर-नीचे सुरंग</option>
+                  <option value="time_jump">Time Jump (गोल घड़ी)</option>
+                  <option value="twist">Twist / झटका / Reveal</option>
+                </select>
+              </div>
+              <div>
+                <label>कैमरा चाल</label>
+                <select id="edCamera">
+                  <option value="zoom_in">धीरे ज़ूम इन</option>
+                  <option value="zoom_out">धीरे ज़ूम आउट</option>
+                  <option value="pan_lr">बाएँ से दाएँ</option>
+                  <option value="tilt_down">ऊपर से नीचे उतरना</option>
+                  <option value="shake">हल्का झटका (Shake)</option>
+                  <option value="static">स्थिर</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label>चमक / माहौल इफ़ेक्ट</label>
+                <select id="edEffect">
+                  <option value="none">कोई नहीं</option>
+                  <option value="snow">बर्फ़ के कण (Snow)</option>
+                  <option value="leaves">उड़ते पत्ते</option>
+                  <option value="dust_gold">सुनहरे धूल कण</option>
+                  <option value="sun_rays">धूप की सुनहरी किरणें</option>
+                  <option value="torch_beam">पीली टॉर्च की रोशनी</option>
+                  <option value="rain">बारिश</option>
+                  <option value="divine_glow">दिव्य चमक (Aura)</option>
+                </select>
+              </div>
+              <div>
+                <label>ट्रांज़िशन</label>
+                <select id="edTransition">
+                  <option value="fade">Fade</option>
+                  <option value="cut">Seedha Cut</option>
+                  <option value="flash">Flash Cut</option>
+                  <option value="slide">Slide</option>
+                </select>
+              </div>
+              <div>
+                <label>समय (सेकंड)</label>
+                <div class="row-tight">
+                  <button class="btn btn-sm" id="btnDurMinus">-</button>
+                  <span id="edDurationLabel" style="font-weight:700; min-width:34px; text-align:center;">5s</span>
+                  <button class="btn btn-sm" id="btnDurPlus">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label>बैकग्राउंड (गैलरी / Demo)</label>
+                <select id="edBgRef"></select>
+              </div>
+              <div>
+                <label>किरदार 1 (Left/Center)</label>
+                <select id="edChar1Ref"></select>
+              </div>
+              <div>
+                <label>किरदार 2 (Right)</label>
+                <select id="edChar2Ref"></select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label>ऊपर की पट्टी (Badge Title)</label>
+                <input id="edBadgeTop" placeholder="जैसे: STORM CLEARED" />
+              </div>
+              <div>
+                <label>नीचे की पट्टी (Sub Badge)</label>
+                <input id="edBadgeSub" placeholder="जैसे: 3 HOURS LATER" />
+              </div>
+              <div>
+                <label>घड़ी (Timer Text, जैसे 1 HR → 5 HRS)</label>
+                <div class="row-tight">
+                  <input id="edTimerFrom" placeholder="1 HR" style="width:46%" />
+                  <input id="edTimerTo" placeholder="5 HRS" style="width:46%" />
+                </div>
+              </div>
+            </div>
+
+            <label>सीन लाइन / हिंदी सबटाइटल</label>
+            <textarea id="edNarration" style="min-height:58px;"></textarea>
+            <div class="row-tight" style="margin-top:8px; justify-content:space-between;">
+              <button class="btn btn-danger btn-sm" id="btnDeleteScene">🗑️ सीन हटाओ</button>
+              <span class="hint">हर बदलाव तुरंत लाइव स्क्रीन पर दिखता है।</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Phase 2 Placeholder -->
+    <section class="panel" id="tab-export">
+      <div class="card">
+        <h2>🎙️ Phase 2: वॉयसओवर + Full HD वीडियो एक्सपोर्ट (अगला स्टेप)</h2>
+        <p class="sub">पहले आप सीन प्रीव्यू में क्वालिटी आँख से पास कर लें। उसके ठीक बाद हम इन दो फ़ाइलों को यहीं जोड़ेंगे:</p>
+        <div class="phase-box">
+          <b>04-audio.js</b> — हर सीन के लिए अलग हिंदी TTS वॉयसओवर + असली आवाज़ की लंबाई के हिसाब से सीन समय ऑटो-लॉक + माहौल के SFX (तूफ़ान, ड्रिल, हवा, घोड़े की टाप, तीर)।<br><br>
+          <b>05-export.js + .github/workflows/render.yml</b> — एक क्लिक पर Cloudflare Worker के ज़रिये GitHub Actions को ऑर्डर जाएगा और साफ़ <b>1080×1920 Full HD MP4</b> रेंडर होकर यहीं डाउनलोड लिंक के रूप में वापस मिल जाएगा (फ़ोन पर कोई लोड नहीं)।
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- COMMON SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>⚙️ स्टूडियो Settings (हर टैब के लिए एक जगह)</h2>
+        <button class="btn btn-sm" id="btnCloseSettings">✕ बंद</button>
+      </div>
+      <p class="hint" style="margin-top:0;">Settings आपके फ़ोन/ब्राउज़र में लोकली सेव रहती हैं — टैब बदलने पर कोई काम नहीं उड़ता। सीक्रेट GitHub और Cloudflare AI चाबियाँ सिर्फ़ Worker Secrets में रहेंगी।</p>
+
+      <label>Cloudflare Worker URL</label>
+      <input id="setWorkerUrl" placeholder="https://story-studio-worker.g-mittal44.workers.dev" />
+      <div class="row">
+        <div>
+          <label>App PIN (जो Worker में डाला)</label>
+          <input id="setAppPin" type="password" placeholder="APP_PIN" />
+        </div>
+        <div>
+          <label>Workers AI Image Model (बदलने योग्य)</label>
+          <input id="setCfModel" placeholder="@cf/black-forest-labs/flux-1-schnell" />
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <label>🎨 कॉमन Style Lock (बैकग्राउंड और कैरेक्टर दोनों इसी एक लुक में बनेंगे)</label>
+      <select id="setStyleLock"></select>
+      <div class="hint" id="styleLockPreview"></div>
+
+      <div class="divider"></div>
+      <div class="row">
+        <div>
+          <label>Gemini API Key (ऑप्शनल — खाली रहे तो Worker proxy चलेगा)</label>
+          <input id="setGeminiKey" type="password" placeholder="AIza..." />
+        </div>
+        <div>
+          <label>Gemini Text Model (बदलने योग्य)</label>
+          <input id="setGeminiModel" placeholder="gemini-2.5-flash" />
+        </div>
+      </div>
+      <label style="display:flex; gap:6px; align-items:center; margin-top:10px; cursor:pointer;">
+        <input type="checkbox" id="setUseWorkerGemini" style="width:auto;" />
+        Gemini कॉल भी Worker Secrets के ज़रिये भेजो (`GEMINI_API_KEY`)
+      </label>
+
+      <div class="row-tight" style="margin-top:16px; justify-content:flex-end;">
+        <button class="btn" id="btnCancelSettings">रद्द</button>
+        <button class="btn btn-primary" id="btnSaveSettings">💾 Settings सेव करें</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="./01-core.js"></script>
+  <script src="./02-assets.js"></script>
+  <script src="./03-scene.js"></script>
+</body>
+</html>
