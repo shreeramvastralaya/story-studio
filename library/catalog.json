@@ -2,6 +2,21 @@
   "version": 1,
   "items": [
     {
+      "id": "character_1798195474160_ut40",
+      "name": "Sahibzade",
+      "type": "character",
+      "path": "library/characters/character_1798195474160_ut40.png",
+      "ratio": "3:4",
+      "style": "mythic_2d",
+      "tags": [
+        "heroic",
+        "kids",
+        "sikh"
+      ],
+      "prompt": "Two brave young Sikh Sahibzades in traditional royal attire with turbans, fearless expressions, Amar Chitra Katha style, single subject, no text",
+      "createdAt": "2026-12-25T10:44:36.614Z"
+    },
+    {
       "id": "background_1798195049570_ptdj",
       "name": "heavenly_skies",
       "type": "background",
