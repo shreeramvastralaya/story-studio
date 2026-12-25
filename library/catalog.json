@@ -2,6 +2,21 @@
   "version": 1,
   "items": [
     {
+      "id": "background_1798195592569_1aot",
+      "name": "Mughal Fort Courtyard",
+      "type": "background",
+      "path": "library/backgrounds/background_1798195592569_1aot.jpg",
+      "ratio": "9:16",
+      "style": "mythic_2d",
+      "tags": [
+        "fort",
+        "gloomy",
+        "mythic"
+      ],
+      "prompt": "Amar Chitra Katha style mythic Mughal fort courtyard, cold stone walls, dramatic shadows, empty scene, no people, no text",
+      "createdAt": "2026-12-25T10:46:34.258Z"
+    },
+    {
       "id": "prop_1798195551292_nsuy",
       "name": "Golden Glow Aura",
       "type": "prop",
