@@ -2,6 +2,21 @@
   "version": 1,
   "items": [
     {
+      "id": "character_1798195070845_9214",
+      "name": "baba_zorawar",
+      "type": "character",
+      "path": "library/characters/character_1798195070845_9214.png",
+      "ratio": "3:4",
+      "style": "mythic_2d",
+      "tags": [
+        "hero",
+        "child",
+        "brave"
+      ],
+      "prompt": "Young Sikh prince warrior child in traditional royal attire with a small turban and calm divine expression, full body isolated on transparent background, Amar Chitra Katha style, no text",
+      "createdAt": "2026-12-25T10:37:53.581Z"
+    },
+    {
       "id": "background_1798195049570_ptdj",
       "name": "heavenly_skies",
       "type": "background",
