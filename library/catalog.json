@@ -2,6 +2,20 @@
   "version": 1,
   "items": [
     {
+      "id": "character_1798198276552_z9l4",
+      "name": "पर्वतारोही",
+      "type": "character",
+      "path": "library/characters/character_1798198276552_z9l4.png",
+      "ratio": "3:4",
+      "style": "mythic_2d",
+      "tags": [
+        "climber",
+        "rescue"
+      ],
+      "prompt": "mountaineer wearing bright orange winter jacket, backpack, helmet with headlamp, standing full body",
+      "createdAt": "2026-12-25T11:31:19.425Z"
+    },
+    {
       "id": "background_1798198247638_4eww",
       "name": "सुनहरा बेस कैंप",
       "type": "background",
