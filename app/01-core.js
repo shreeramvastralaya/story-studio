@@ -42,9 +42,8 @@
     cfModel: "@cf/black-forest-labs/flux-1-schnell",
     styleLock: "suspense_vector",
     geminiKey: "",
-    geminiModel: "gemini-2.5-flash",
-    useWorkerGemini: false,
-  };
+    geminiModel: "gemini-3.5-flash-lite",
+    useWorkerGemini: false, };
 
   const state = {
     settings: loadSettings(),
@@ -143,7 +142,7 @@
   }
 
   async function callGeminiJson(promptText) {
-    const model = (state.settings.geminiModel || "gemini-2.5-flash").trim();
+    const model = (state.settings.geminiModel || "gemini-3.5-flash-lite").trim();
     const payload = {
       contents: [{ parts: [{ text: promptText }] }],
       generationConfig: { responseMimeType: "application/json", temperature: 0.7 },
