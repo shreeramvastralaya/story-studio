@@ -2,6 +2,21 @@
   "version": 1,
   "items": [
     {
+      "id": "character_1798195428803_5nju",
+      "name": "Sahibzade",
+      "type": "character",
+      "path": "library/characters/character_1798195428803_5nju.png",
+      "ratio": "3:4",
+      "style": "mythic_2d",
+      "tags": [
+        "heroic",
+        "kids",
+        "sikh"
+      ],
+      "prompt": "Two brave young Sikh Sahibzades in traditional royal attire with turbans, fearless expressions, Amar Chitra Katha style, single subject, no text",
+      "createdAt": "2026-12-25T10:43:51.414Z"
+    },
+    {
       "id": "character_1798195070845_9214",
       "name": "baba_zorawar",
       "type": "character",
