@@ -2,6 +2,21 @@
   "version": 1,
   "items": [
     {
+      "id": "background_1798195013900_e8sd",
+      "name": "cold_wall",
+      "type": "background",
+      "path": "library/backgrounds/background_1798195013900_e8sd.jpg",
+      "ratio": "9:16",
+      "style": "mythic_2d",
+      "tags": [
+        "brick_wall",
+        "cold",
+        "mythic"
+      ],
+      "prompt": "Massive cold brick wall structure under a dark stormy sky, historical epic atmosphere, painterly style, empty scene, no people, no text",
+      "createdAt": "2026-12-25T10:36:56.195Z"
+    },
+    {
       "id": "background_1798194982094_qnxs",
       "name": "sirhind_fort",
       "type": "background",
