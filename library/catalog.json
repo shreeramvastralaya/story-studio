@@ -2,6 +2,20 @@
   "version": 1,
   "items": [
     {
+      "id": "prop_1798195551292_nsuy",
+      "name": "Golden Glow Aura",
+      "type": "prop",
+      "path": "library/props/prop_1798195551292_nsuy.png",
+      "ratio": "1:1",
+      "style": "mythic_2d",
+      "tags": [
+        "divine",
+        "light"
+      ],
+      "prompt": "Sacred glowing divine light aura symbolizing martyrdom, vibrant colors, single subject, no text",
+      "createdAt": "2026-12-25T10:45:53.329Z"
+    },
+    {
       "id": "character_1798195474160_ut40",
       "name": "Sahibzade",
       "type": "character",
