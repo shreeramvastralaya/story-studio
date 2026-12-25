@@ -2,6 +2,20 @@
   "version": 1,
   "items": [
     {
+      "id": "background_1798198247638_4eww",
+      "name": "सुनहरा बेस कैंप",
+      "type": "background",
+      "path": "library/backgrounds/background_1798198247638_4eww.jpg",
+      "ratio": "9:16",
+      "style": "mythic_2d",
+      "tags": [
+        "camp",
+        "sunrise"
+      ],
+      "prompt": "alpine base camp at golden sunrise with glowing expedition tents and distant snow peaks",
+      "createdAt": "2026-12-25T11:30:49.712Z"
+    },
+    {
       "id": "background_1798198238192_jtot",
       "name": "सुनहरा बेस कैंप",
       "type": "background",
