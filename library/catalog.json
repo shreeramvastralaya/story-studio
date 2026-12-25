@@ -2,6 +2,20 @@
   "version": 1,
   "items": [
     {
+      "id": "background_1798198194068_hxs3",
+      "name": "बर्फ़ीला तूफ़ान पहाड़",
+      "type": "background",
+      "path": "library/backgrounds/background_1798198194068_hxs3.jpg",
+      "ratio": "9:16",
+      "style": "mythic_2d",
+      "tags": [
+        "himalaya",
+        "snow"
+      ],
+      "prompt": "dramatic Himalayan twilight mountain ridge during blizzard, crisp flat vector editorial depth, dark navy and glowing cyan mist",
+      "createdAt": "2026-12-25T11:29:56.162Z"
+    },
+    {
       "id": "background_1798195640668_vmdv",
       "name": "Golden Divine Sky",
       "type": "background",
