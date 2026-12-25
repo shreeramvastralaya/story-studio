@@ -2,6 +2,19 @@
   "version": 1,
   "items": [
     {
+      "id": "character_1798168665047_o4zv",
+      "name": "hanuman",
+      "type": "character",
+      "path": "library/characters/character_1798168665047_o4zv.png",
+      "ratio": "3:4",
+      "style": "suspense_vector",
+      "tags": [
+        "Hanuman"
+      ],
+      "prompt": "2D flat vector cartoon illustration, thick crisp bold black outlines, vibrant Indian mythological colors, clean cel-shading with soft cheek blush, slightly compact heroic cartoon proportions. Single full-body character of Lord Hanuman gently leaning forward with humble devoted smile, holding out a glowing golden signet ring (mudrika) on his open right palm, left hand resting on chest. Same design: thick dark brown hair and beard, cream-white lower face area, red tilak, ornate golden crown with red gem, golden earrings with teal gems, gold necklace with teal gem and red diamond pendant, golden ",
+      "createdAt": "2026-12-25T03:17:47.405Z"
+    },
+    {
       "id": "character_1798168572929_c4pt",
       "name": "hanuman",
       "type": "character",
