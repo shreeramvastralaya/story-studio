@@ -2,6 +2,20 @@
   "version": 1,
   "items": [
     {
+      "id": "background_1798198224241_4bj7",
+      "name": "बर्फ़ की सुरंग",
+      "type": "background",
+      "path": "library/backgrounds/background_1798198224241_4bj7.jpg",
+      "ratio": "9:16",
+      "style": "mythic_2d",
+      "tags": [
+        "tunnel",
+        "ice"
+      ],
+      "prompt": "steep icy mountain cavern cross section cutaway view, faint warm glow inside chamber below, dark suspense lighting",
+      "createdAt": "2026-12-25T11:30:26.748Z"
+    },
+    {
       "id": "background_1798198201069_2dkl",
       "name": "बर्फ़ की सुरंग",
       "type": "background",
