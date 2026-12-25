@@ -1,0 +1,63 @@
+name: Render Story MP4
+run-name: "Story Render ${{ inputs.job_id }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "Render job ID from Story Studio Pro"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      JOB_ID: ${{ inputs.job_id }}
+      PLAYWRIGHT_DIR: /tmp/renderer
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg and Hindi fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core fonts-noto-color-emoji
+          sudo fc-cache -f
+
+      - name: Install Playwright Chromium
+        run: |
+          mkdir -p "$PLAYWRIGHT_DIR"
+          cd "$PLAYWRIGHT_DIR"
+          npm init -y > /dev/null 2>&1
+          npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+
+      - name: Render 1080x1920 MP4
+        run: node scripts/render.mjs
+
+      - name: Commit video and status
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d renders ]; then
+            git add renders/
+            if ! git diff --cached --quiet; then
+              git commit -m "Render output for $JOB_ID [skip ci]"
+              git pull --rebase origin "${GITHUB_REF_NAME:-main}" || true
+              git push origin "HEAD:${GITHUB_REF_NAME:-main}"
+            fi
+          fi
