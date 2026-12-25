@@ -2,6 +2,19 @@
   "version": 1,
   "items": [
     {
+      "id": "character_1798167825182_8lha",
+      "name": "hanuman",
+      "type": "character",
+      "path": "library/characters/character_1798167825182_8lha.png",
+      "ratio": "3:4",
+      "style": "suspense_vector",
+      "tags": [
+        "Hanuman"
+      ],
+      "prompt": "Professional 2D animation character model sheet of Lord Hanuman, designed in a clean hand-drawn Indian mythological animation style with crisp dark brown line art, soft cel-shading, and warm rich colors, set against a clean flat cream off-white background. Heroic yet approachable muscular proportions (6.5 heads tall), warm golden-brown fur, long expressive monkey tail, dark brown shoulder-length wavy hair and beard, vertical white and red-orange tilak on the forehead. Wearing an ornate golden crown (mukut) with teal and crimson gemstones and a scalloped golden halo rim, gold hoop earrings, lay",
+      "createdAt": "2026-12-25T03:03:47.811Z"
+    },
+    {
       "id": "character_1798167812757_xf1p",
       "name": "hanuman",
       "type": "character",
