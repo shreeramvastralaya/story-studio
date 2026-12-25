@@ -2,6 +2,21 @@
   "version": 1,
   "items": [
     {
+      "id": "background_1798195049570_ptdj",
+      "name": "heavenly_skies",
+      "type": "background",
+      "path": "library/backgrounds/background_1798195049570_ptdj.jpg",
+      "ratio": "9:16",
+      "style": "mythic_2d",
+      "tags": [
+        "divine",
+        "golden",
+        "peace"
+      ],
+      "prompt": "Divine golden glowing skies with heavenly light beams breaking through clouds, spiritual, epic mythological art, empty scene, no people, no text",
+      "createdAt": "2026-12-25T10:37:31.746Z"
+    },
+    {
       "id": "background_1798195013900_e8sd",
       "name": "cold_wall",
       "type": "background",
