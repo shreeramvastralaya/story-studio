@@ -2,6 +2,19 @@
   "version": 1,
   "items": [
     {
+      "id": "character_1798168713290_qucs",
+      "name": "hanuman",
+      "type": "character",
+      "path": "library/characters/character_1798168713290_qucs.png",
+      "ratio": "3:4",
+      "style": "suspense_vector",
+      "tags": [
+        "Hanuman"
+      ],
+      "prompt": "2D flat vector cartoon illustration, thick crisp bold black outlines, vibrant Indian mythological colors, clean cel-shading, dramatic suspense lighting. Single full-body character of Lord Hanuman in a dynamic mid-air leaping action pose, holding a golden gada (mace) raised in one hand, fierce heroic determined expression, long dark brown tail blazing brightly with stylized 2D orange-and-yellow vector flames curving upward. Same design: thick dark brown hair and beard, cream-white lower face area, red tilak, ornate golden crown with red gem, golden earrings with teal gems, gold necklace with te",
+      "createdAt": "2026-12-25T03:18:35.139Z"
+    },
+    {
       "id": "character_1798168705039_wqyy",
       "name": "hanuman",
       "type": "character",
