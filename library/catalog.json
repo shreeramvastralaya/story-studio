@@ -2,6 +2,19 @@
   "version": 1,
   "items": [
     {
+      "id": "character_1798198307876_he1l",
+      "name": "रेस्क्यू टीम",
+      "type": "character",
+      "path": "library/characters/character_1798198307876_he1l.png",
+      "ratio": "3:4",
+      "style": "mythic_2d",
+      "tags": [
+        "rescuer"
+      ],
+      "prompt": "mountain rescue team member in cyan jacket with helmet light and ice rope, full body",
+      "createdAt": "2026-12-25T11:31:50.897Z"
+    },
+    {
       "id": "character_1798198276552_z9l4",
       "name": "पर्वतारोही",
       "type": "character",
