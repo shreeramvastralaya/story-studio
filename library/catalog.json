@@ -2,6 +2,21 @@
   "version": 1,
   "items": [
     {
+      "id": "background_1798194982094_qnxs",
+      "name": "sirhind_fort",
+      "type": "background",
+      "path": "library/backgrounds/background_1798194982094_qnxs.jpg",
+      "ratio": "9:16",
+      "style": "mythic_2d",
+      "tags": [
+        "fort",
+        "mythic",
+        "gloomy"
+      ],
+      "prompt": "Grand ancient Mughal fort wall in Sirhind, stone texture, dramatic epic lighting, Amar Chitra Katha style digital painting, empty scene, no people, no text",
+      "createdAt": "2026-12-25T10:36:24.473Z"
+    },
+    {
       "id": "character_1798168713290_qucs",
       "name": "hanuman",
       "type": "character",
